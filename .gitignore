@@ -1,0 +1,46 @@
+﻿# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+ENV/
+
+# Flask
+instance/
+
+# C/C++ build
+backend/*.o
+backend/*.obj
+backend/*.exe
+backend/blockchain
+backend/blockchain.exe
+backend/*.dll
+backend/*.lib
+backend/*.a
+backend/*.so
+backend/*.out
+
+# Logs
+*.log
+backend/blockchain_log.txt
+
+# Database
+/db.sqlite3
+
+# Node/Web (if added later)
+node_modules/
+dist/
+build/
+
+# Misc
+*.tmp
+*.bak
