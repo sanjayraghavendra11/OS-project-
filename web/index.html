@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Process Auditing System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-link"></i> Blockchain Process Auditing System</h1>
+                <p>Real-time process monitoring with immutable blockchain verification</p>
+            </div>
+        </header>
+
+        <!-- Status Panel -->
+        <div class="status-panel">
+            <div class="status-item">
+                <i class="fas fa-server"></i>
+                <span>Backend Status: <span id="backend-status">Checking...</span></span>
+            </div>
+            <div class="status-item">
+                <i class="fas fa-database"></i>
+                <span>Database: <span id="database-status">Checking...</span></span>
+            </div>
+            <div class="status-item">
+                <i class="fas fa-play-circle"></i>
+                <span>Audit Status: <span id="audit-status">Idle</span></span>
+            </div>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <h2><i class="fas fa-cogs"></i> Audit Controls</h2>
+            <div class="control-group">
+                <div class="input-group">
+                    <label for="capture-count">Capture Count:</label>
+                    <input type="number" id="capture-count" value="10" min="1" max="100">
+                </div>
+                <div class="input-group">
+                    <label for="interval">Interval (seconds):</label>
+                    <input type="number" id="interval" value="5" min="1" max="60">
+                </div>
+            </div>
+            <div class="button-group">
+                <button id="start-audit" class="btn btn-primary">
+                    <i class="fas fa-play"></i> Start Audit
+                </button>
+                <button id="stop-audit" class="btn btn-danger" disabled>
+                    <i class="fas fa-stop"></i> Stop Audit
+                </button>
+                <button id="verify-blockchain" class="btn btn-secondary">
+                    <i class="fas fa-shield-alt"></i> Verify Blockchain
+                </button>
+                <button id="refresh-data" class="btn btn-info">
+                    <i class="fas fa-sync"></i> Refresh Data
+                </button>
+            </div>
+        </div>
+
+        <!-- Statistics Panel -->
+        <div class="stats-panel">
+            <h2><i class="fas fa-chart-bar"></i> Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-cubes"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="total-blocks">0</h3>
+                        <p>Total Blocks</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="latest-session">-</h3>
+                        <p>Latest Session</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="verification-status">Unknown</h3>
+                        <p>Verification</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blockchain Display -->
+        <div class="blockchain-panel">
+            <h2><i class="fas fa-link"></i> Blockchain Logs</h2>
+            <div class="blockchain-controls">
+                <button id="view-json" class="btn btn-outline">
+                    <i class="fas fa-code"></i> View JSON
+                </button>
+                <button id="view-table" class="btn btn-outline active">
+                    <i class="fas fa-table"></i> View Table
+                </button>
+                <button id="export-data" class="btn btn-outline">
+                    <i class="fas fa-download"></i> Export Data
+                </button>
+            </div>
+            
+            <!-- Table View -->
+            <div id="table-view" class="view-container">
+                <div class="table-container">
+                    <table id="blockchain-table">
+                        <thead>
+                            <tr>
+                                <th>Index</th>
+                                <th>Timestamp</th>
+                                <th>Data Preview</th>
+                                <th>Previous Hash</th>
+                                <th>Hash</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="blockchain-tbody">
+                            <tr>
+                                <td colspan="6" class="no-data">No blockchain data available</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- JSON View -->
+            <div id="json-view" class="view-container" style="display: none;">
+                <pre id="json-display">No data available</pre>
+            </div>
+        </div>
+
+        <!-- Audit Sessions -->
+        <div class="sessions-panel">
+            <h2><i class="fas fa-history"></i> Audit Sessions</h2>
+            <div class="table-container">
+                <table id="sessions-table">
+                    <thead>
+                        <tr>
+                            <th>Session ID</th>
+                            <th>Start Time</th>
+                            <th>End Time</th>
+                            <th>Status</th>
+                            <th>Blocks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sessions-tbody">
+                        <tr>
+                            <td colspan="5" class="no-data">No sessions available</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Blockchain Process Auditing System. Built with C, Python Flask, and modern web technologies.</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
